@@ -4,11 +4,15 @@ const Book = require("../models/Book");
 const getAllBooks = async (req, res) => {
     try {
         const books = await Book.find().sort({ createdAt: -1 });
-        res.status(200).json(books);
+        res.status(200).json({
+            success: true,
+            message: "Books fetched successfully",
+            data: books,
+        });
     } catch (err) {
         res.status(400).json({ error: err.message });
     }
-}
+};
 
 // Get single book
 const getBookById = async (req, res) => {
