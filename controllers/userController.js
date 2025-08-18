@@ -21,7 +21,7 @@ const registerUser = async(req, res)=>{
             },
         });
     } catch (error) {
-      res.status(409).json({ // conflict if email already exists
+      res.status(400).json({
         success: false,
         message: error.message,
       });
