@@ -13,6 +13,11 @@ const {
     deleteBookById 
 } = require("../controllers/bookController");
 
+const {
+  validateBookCreate,
+  validateBookUpdate,
+} = require("../middleware/validators");
+
 router.use(authMiddleware);
 
 // Get all books
@@ -22,10 +27,10 @@ router.get("/", getAllBooks);
 router.get("/:id", getBookById);
 
 // Create book
-router.post("/", createBook)
+router.post("/", validateBookCreate, createBook);
 
 // Update book
-router.patch("/:id", editBookById )
+router.patch("/:id", validateBookUpdate, editBookById);
 
 // Delete book
 router.delete("/:id", deleteBookById);
