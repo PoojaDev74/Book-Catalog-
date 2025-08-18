@@ -19,7 +19,7 @@ const userRoutes = require("./routes/userRoutes");
 app.use(express.json());
 
 const allowedOrigins = [
-  "https://book-catalog-vnix.onrender.com",
+  "https://book-catalog-zszb.onrender.com",
   "http://localhost:5000"
 ];
 
